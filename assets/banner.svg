@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+
+    <linearGradient id="flow-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="flow-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" rx="16" fill="url(#bg-grad)"/>
+
+  <!-- Subtle Grid -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.5">
+    <line x1="0" y1="60" x2="1200" y2="60"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="400" y1="0" x2="400" y2="300"/>
+    <line x1="600" y1="0" x2="600" y2="300"/>
+    <line x1="800" y1="0" x2="800" y2="300"/>
+    <line x1="1000" y1="0" x2="1000" y2="300"/>
+  </g>
+
+  <!-- Background Animated Pipeline Flows -->
+  <g id="background-flows" opacity="0.45">
+    <path d="M -50 70 C 250 70, 350 220, 600 220 C 850 220, 950 70, 1250 70"
+          fill="none" stroke="url(#flow-grad-1)" stroke-width="3" stroke-dasharray="18 12">
+      <animate attributeName="stroke-dashoffset" from="300" to="0" dur="6s" repeatCount="indefinite"/>
+    </path>
+
+    <path d="M -50 230 C 250 230, 350 80, 600 80 C 850 80, 950 230, 1250 230"
+          fill="none" stroke="url(#flow-grad-2)" stroke-width="2.5" stroke-dasharray="14 10">
+      <animate attributeName="stroke-dashoffset" from="0" to="240" dur="5s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Animated Data Packets / Nodes -->
+    <circle r="5" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="7s" repeatCount="indefinite"
+        path="M -50 70 C 250 70, 350 220, 600 220 C 850 220, 950 70, 1250 70"/>
+    </circle>
+    <circle r="4" fill="#c084fc" filter="url(#glow)">
+      <animateMotion dur="5.5s" repeatCount="indefinite"
+        path="M -50 230 C 250 230, 350 80, 600 80 C 850 80, 950 230, 1250 230"/>
+    </circle>
+
+    <!-- Corner Pulsing Nodes -->
+    <circle cx="120" cy="70" r="6" fill="#38bdf8">
+      <animate attributeName="r" values="5;8;5" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1080" cy="230" r="6" fill="#34d399">
+      <animate attributeName="r" values="5;8;5" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Foreground Title & Subtitle (Always Visible) -->
+  <g id="foreground">
+    <rect x="110" y="75" width="980" height="150" rx="14" fill="#090d16" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+    <text x="600" y="138" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">
+      Awesome Unified Data Engineering &amp; ETL
+    </text>
+    <text x="600" y="182" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#94a3b8">
+      Curated SaaS Platforms &amp; Open-Source Projects for Ingestion, Orchestration, Transformation &amp; Streaming
+    </text>
+  </g>
+</svg>
